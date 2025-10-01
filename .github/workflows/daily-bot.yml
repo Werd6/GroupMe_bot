@@ -30,12 +30,9 @@ jobs:
         GROUPME_BOT_ID: ${{ secrets.GROUPME_BOT_ID }}
         GROUPME_ROTATE_FILE: ./messages.txt
       run: |
+        echo "Current messages.txt content:"
+        cat messages.txt
+        echo "Running bot..."
         python main.py
-        
-    - name: Commit rotated messages
-      run: |
-        git config --local user.email "action@github.com"
-        git config --local user.name "GitHub Action"
-        git add messages.txt
-        git diff --staged --quiet || git commit -m "Rotate messages after daily post [skip ci]"
-        git push
+        echo "Messages.txt after rotation:"
+        cat messages.txt
