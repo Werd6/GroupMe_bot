@@ -12,15 +12,17 @@ POST_URL = "https://api.groupme.com/v3/bots/post"
 def pick_message():
     if ONE_OFF_MESSAGE:
         return ONE_OFF_MESSAGE
+    
     if ROTATE_FILE:
         p = Path(ROTATE_FILE).expanduser()
         if p.exists():
             lines = [l.strip() for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
             if lines:
-                # Rotate in order (top-to-bottom), not random
-                msg = lines[0]
-                p.write_text("\n".join(lines[1:] + [msg]) + "\n", encoding="utf-8")
-                return msg
+                # Use current day of year as rotation index for consistent daily rotation
+                day_of_year = datetime.datetime.now().timetuple().tm_yday
+                msg_index = (day_of_year - 1) % len(lines)
+                return lines[msg_index]
+    
     return "Daily reminder: share one win from yesterday ✨"
 
 def post(text):
