@@ -29,8 +29,7 @@ A bot that posts daily messages to a GroupMe chat, rotating through a list of me
 2. Click **Settings** → **Secrets and variables** → **Actions**
 3. Click **New repository secret**
 4. Add the secret:
-   - **Name**: `GROUPME_BOT_ID`
-   - **Value**: `d6d157820c166df028e003badc`
+   - 
 
 ### 3. Customize Schedule (Optional)
 
